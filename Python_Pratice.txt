@@ -1,0 +1,429 @@
+%md
+# Python Practice - Consolidated Code
+
+This notebook demonstrates fundamental Python programming concepts:
+* **String Operations** - Character frequency, vowel/consonant counting, compression, cleaning, palindrome
+* **Number Operations** - Prime numbers, factorial, fibonacci, armstrong numbers, sum of squares
+* **Array Operations** - Sum, max element, rotation, swap, second largest, duplicates
+* **Dictionary Operations** - Frequency counting, grouping by values
+* **Advanced String** - Substring search, word frequency, remove duplicates
+* **Mixed Type Sorting** - Sorting lists with mixed data types
+
+import re
+from functools import reduce
+
+# ============================================
+# 1. STRING OPERATIONS - CHARACTER FREQUENCY
+# ============================================
+
+print("=== SECTION 1: String Operations - Character Frequency ===")
+
+# 1) Count frequency of each character (alphabets only)
+print("\n1. Count frequency of each character (alphabets only):")
+inp_str = 'aabbccc123@'
+dic = {}
+for i in inp_str:
+    if i.isalpha():
+        if i not in dic:
+            dic[i] = 1
+        else:
+            dic[i] += 1
+print(f"Input: {inp_str}")
+print(f"Character frequency: {dic}")
+
+# 2) Count vowels and consonants
+print("\n2. Count vowels and consonants:")
+inp_str = 'hello'
+v = 0
+c = 0
+vowels = ['a','e','i','o','u']
+
+for i in inp_str: 
+    if i in vowels:
+        v += 1
+    else:
+        c += 1
+
+print(f"Input: {inp_str}")
+print(f"Vowels count: {v}")
+print(f"Consonant count: {c}")
+
+# 3) Find most frequent character
+print("\n3. Find most frequent character:")
+inp_str = 'aaaaabbbb'
+dic = {}
+for i in inp_str:
+    if i not in dic:
+        dic[i] = 1
+    else: 
+        dic[i] += 1
+
+max_char = ''
+max_count = 0
+
+for i in dic:
+    if dic[i] > max_count:
+        max_char = i
+        max_count = dic[i]
+
+print(f"Input: {inp_str}")
+print(f"Frequency: {dic}")
+print(f"Most frequent character: {max_char} (count: {max_count})")
+
+# 4) Find non-repeating characters
+print("\n4. Find non-repeating characters:")
+inp_str = 'aabbbcdee'
+dic = {}
+for i in inp_str:
+    if i not in dic:
+        dic[i] = 1
+    else:
+        dic[i] += 1
+
+print(f"Input: {inp_str}")
+print(f"Non-repeating characters: ", end="")
+for i in dic:
+    if dic[i] == 1:
+        print(i, end="")
+print()
+
+# 5) Compress string with character occurrence
+print("\n5. Compress string with character occurrence:")
+inp_str = 'aabbbcdee'
+dic = {}
+for i in inp_str:
+    if i not in dic:
+        dic[i] = 1
+    else:
+        dic[i] += 1
+
+s = ""
+for k, v in dic.items():
+    s += str(k) + str(v)
+
+print(f"Input: {inp_str}")
+print(f"Compressed: {s}")  # Output: a2b3c1d1e2
+
+
+# ============================================
+# 2. STRING OPERATIONS - CLEANING & MANIPULATION
+# ============================================
+
+print("\n\n=== SECTION 2: String Operations - Cleaning & Manipulation ===")
+
+# 6) Remove digits from string
+print("\n6. Remove digits from string:")
+s = "a2b4c9d"
+result = ''.join(i for i in s if i.isalpha())
+print(f"Input: {s}")
+print(f"After removing digits: {result}")
+
+# 7) Remove special characters from string
+print("\n7. Remove special characters from string:")
+s = "he!!o@# wor$%ld123"
+result = re.sub('[^A-Za-z0-9]','',s)
+print(f"Input: {s}")
+print(f"After removing special chars: {result}")
+
+# 8) Sort string alphabetically
+print("\n8. Sort string alphabetically:")
+s = "dcba"
+print(f"Input: {s}") 
+print(f"Sorted: {''.join(sorted(s))}")
+
+# 9) Check if string is palindrome
+print("\n9. Check if string is palindrome:")
+s = "madam1"
+print(f"Input: {s}")
+if s == s[::-1]:
+    print("Result: Palindrome")
+else:
+    print("Result: Not Palindrome")
+
+# 10) Check if substring exists
+print("\n10. Check if substring exists:")
+s = "Hello World"
+sub = "World"
+print(f"String: {s}")
+print(f"Substring: {sub}")
+if sub in s:  # Fixed: was checking s in sub
+    print("Result: Substring exists")
+else:
+    print("Result: Substring does not exist")
+
+
+# ============================================
+# 3. NUMBER OPERATIONS
+# ============================================
+
+print("\n\n=== SECTION 3: Number Operations ===")
+
+# 11) Check if number is prime
+print("\n11. Check if number is prime:")
+def prime(n):
+    flag = False
+    for i in range(2,n):
+        if n%i == 0:
+            flag = True
+            break
+    if flag:
+        return "Not Prime"
+    else:
+        return "Prime"
+
+n = 7
+print(f"Number: {n}")
+print(f"Result: {prime(n)}")
+
+# 12) Calculate factorial
+print("\n12. Calculate factorial:")
+def fact(n):
+    result = 1
+    if n == 0 or n == 1:
+        return 1
+    for i in range(n,1,-1):
+        result = result * i
+    return result
+
+n = 5
+print(f"Number: {n}")
+print(f"Factorial: {fact(n)}")
+
+# 13) Generate Fibonacci sequence
+print("\n13. Generate Fibonacci sequence:")
+a = 0
+b = 1
+result = []
+
+for _ in range(10):
+    result.append(a)
+    temp = a
+    a = a + b
+    b = temp
+
+print(f"First 10 Fibonacci numbers: {result}")
+
+# 14) Sum of squares of first n numbers
+print("\n14. Sum of squares of first n numbers:")
+def sum_square(n):
+    result = 0
+    for i in range(1,n+1):
+        result = result + i**2
+    return result
+
+n = 4
+print(f"n = {n}")
+print(f"Sum of squares (1² + 2² + 3² + 4²): {sum_square(n)}")
+
+# 15) Check Armstrong number
+print("\n15. Check Armstrong number:")
+def armstrong_num(n):
+    num = str(n)
+    result = 0
+    for i in num:
+        result = result + int(i)**len(num)
+    
+    if result == int(num):
+        return "Armstrong Number"
+    else:
+        return "Not Armstrong Number"
+
+n = 371
+print(f"Number: {n}")
+print(f"Result: {armstrong_num(n)}")
+print("(371 = 3³ + 7³ + 1³ = 27 + 343 + 1 = 371)")
+
+
+# ============================================
+# 4. ARRAY OPERATIONS
+# ============================================
+
+print("\n\n=== SECTION 4: Array Operations ===")
+
+# 16) Sum of array
+print("\n16. Sum of array (multiple methods):")
+arr = [1,2,3,4,5]
+result = 0
+for i in arr:
+    result += i
+
+def arr_sum(x,y):
+    return x+y
+
+print(f"Array: {arr}")
+print(f"Sum (loop): {result}")
+print(f"Sum (built-in): {sum(arr)}")
+print(f"Sum (lambda reduce): {reduce(lambda x,y:x+y,arr)}")
+print(f"Sum (function reduce): {reduce(arr_sum,arr)}")
+
+# 17) Find largest element
+print("\n17. Find largest element:")
+arr = [1,2,3,4,5]
+max_num = 0
+for i in arr:
+    if i > max_num:
+        max_num = i
+
+print(f"Array: {arr}")
+print(f"Largest (loop): {max_num}")
+print(f"Largest (built-in): {max(arr)}")
+
+# 18) Array reversal
+print("\n18. Array reversal:")
+arr = [10,20,4]
+new_arr = []
+for i in range(len(arr)-1,-1,-1):
+    new_arr.append(arr[i])
+print(f"Original: {[10,20,4]}")
+print(f"Reversed (loop): {new_arr}")
+print(f"Reversed (slicing): {arr[::-1]}")
+
+# 19) Swap first and last elements
+print("\n19. Swap first and last elements:")
+arr = [1,2,3,4,5]
+original = arr.copy()
+temp = arr[0]
+arr[0] = arr[-1]
+arr[-1] = temp
+print(f"Original: {original}")
+print(f"After swap: {arr}")
+
+# 20) Find second largest element
+print("\n20. Find second largest element:")
+arr = [15,221,23,54,58]
+largest = 0
+sec_largest = 0
+
+for i in arr:
+    if i > largest:
+        largest = i
+for i in arr:
+    if i != largest and i > sec_largest:
+        sec_largest = i
+
+print(f"Array: {arr}")
+print(f"Largest: {largest}")
+print(f"Second largest: {sec_largest}")
+
+# 21) Remove duplicates and find duplicate elements
+print("\n21. Remove duplicates and find duplicate elements:")
+arr = [15,221,23,54,58,15,23]
+new_arr = []
+dup_num = []
+for i in arr:
+    if i not in new_arr:
+        new_arr.append(i)
+    else:
+        dup_num.append(i)
+
+print(f"Original: {arr}")
+print(f"Unique elements: {new_arr}")
+print(f"Duplicate elements: {dup_num}")
+
+
+# ============================================
+# 5. ADVANCED STRING OPERATIONS
+# ============================================
+
+print("\n\n=== SECTION 5: Advanced String Operations ===")
+
+# 22) Reverse string manually
+print("\n22. Reverse string manually:")
+strr = 'madam1'
+new_str = ''
+for i in range(len(strr)-1,-1,-1):
+    new_str += strr[i]
+print(f"Original: {strr}")
+print(f"Reversed (slicing): {strr[::-1]}")
+print(f"Reversed (loop): {new_str}")
+
+# 23) Remove substring from string
+print("\n23. Remove substring from string:")
+strr = 'Hello World'
+remove_str = 'Wo'
+print(f"Original: {strr}")
+print(f"Remove: {remove_str}")
+print(f"Result: {strr.replace('Wo','')}")
+
+# 24) Word frequency in string
+print("\n24. Word frequency in string:")
+strr = 'Hello World Shubham Hello'
+dict_freq = {}
+for ch in strr.split():
+    if ch not in dict_freq:
+        dict_freq[ch] = 1
+    else:
+        dict_freq[ch] += 1
+print(f"Input: {strr}")
+print(f"Word frequency: {dict_freq}")
+
+# 25) Remove duplicate characters from string
+print("\n25. Remove duplicate characters from string:")
+strr = 'GeeksforGeek'
+new_str = ""
+dict_seen = {}
+for ch in strr:
+    if ch not in dict_seen:
+        new_str += ch
+        dict_seen[ch] = True
+print(f"Original: {strr}")
+print(f"After removing duplicates: {new_str}")
+
+
+# ============================================
+# 6. DICTIONARY OPERATIONS
+# ============================================
+
+print("\n\n=== SECTION 6: Dictionary Operations ===")
+
+# 26) Group dictionary keys by values
+print("\n26. Group dictionary keys by values:")
+dict_input = {"Sun":5, "Mon":3, "Tue":5, "Wed":3}
+new_dict = {}
+for k,v in dict_input.items():
+    if v not in new_dict:
+        new_dict[v] = [k]
+    else:
+        new_dict[v].append(k)
+print(f"Original: {dict_input}")
+print(f"Grouped by values: {new_dict}")
+
+
+# ============================================
+# 7. MIXED TYPE SORTING
+# ============================================
+
+print("\n\n=== SECTION 7: Mixed Type Sorting ===")
+
+# 27) Sort list with mixed data types
+print("\n27. Sort list with mixed data types:")
+data = [10, 2, 'apple', 'banana', 1]
+inp_list = []
+str_list = []
+for i in data:
+    if isinstance(i, int):
+        inp_list.append(i)
+    elif isinstance(i, str):
+        str_list.append(i)
+
+final_list = sorted(inp_list) + sorted(str_list)
+
+print(f"Original: {data}")
+print(f"Sorted integers: {sorted(inp_list)}")
+print(f"Sorted strings: {sorted(str_list)}")
+print(f"Final sorted list: {final_list}")
+
+
+# ============================================
+# 8. SUMMARY
+# ============================================
+
+print("\n\n=== Summary ===")
+print("✓ String Operations: frequency counting, vowel/consonant, compression, cleaning")
+print("✓ Number Operations: prime, factorial, fibonacci, armstrong, sum of squares")
+print("✓ Array Operations: sum, max, reverse, swap, second largest, duplicates")
+print("✓ Advanced Strings: palindrome, substring, word frequency, remove duplicates")
+print("✓ Dictionary Operations: grouping keys by values")
+print("✓ Mixed Type Sorting: separate and sort different data types")
+
+print("\n=== All Python Practice Examples Completed ===")
